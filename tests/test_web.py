@@ -2,7 +2,8 @@
 
 import re
 
-from conftest import HARI_INI, Peramban
+import pytest
+from conftest import HARI_INI, Peramban, create_app
 
 
 def buat(p, nama="Budi", tanggal=HARI_INI.isoformat()):
@@ -68,3 +69,11 @@ def test_simulasi_lewat_web(peramban):
     peramban.post("/masuk/petugas", pin="654321")
     assert len(peramban.api("/api/simulasi/ubah").json["langkah"]) == 2
     assert peramban.api("/api/simulasi/lain").status_code == 404
+
+
+def test_mode_online_menolak_pin_bawaan(monkeypatch):
+    for nama in ("SECRET_KEY", "KUNCI_SANDI", "PIN_PANITIA", "PIN_PETUGAS"):
+        monkeypatch.delenv(nama, raising=False)
+    monkeypatch.setenv("DATABASE_URL", "postgresql://tidak-dipakai")
+    with pytest.raises(RuntimeError, match="PIN_PANITIA"):
+        create_app()

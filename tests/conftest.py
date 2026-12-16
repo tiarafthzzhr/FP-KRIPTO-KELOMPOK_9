@@ -1,5 +1,7 @@
+import os
 import re
 import sys
+import uuid
 from datetime import date
 from pathlib import Path
 
@@ -16,7 +18,25 @@ HARI_INI = date(2026, 12, 18)
 def app(tmp_path, monkeypatch):
     monkeypatch.delenv("PIN_PANITIA", raising=False)
     monkeypatch.delenv("PIN_PETUGAS", raising=False)
-    return create_app(tmp_path, hari_ini=lambda: HARI_INI)
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    url = os.environ.get("TEST_DATABASE_URL")
+    if not url:
+        yield create_app(tmp_path, hari_ini=lambda: HARI_INI)
+        return
+    # Uji dengan Postgres: tiap tes memakai skema sementara, lalu dihapus.
+    import psycopg
+    skema = "uji_" + uuid.uuid4().hex
+    with psycopg.connect(url, autocommit=True) as db:
+        db.execute(f"CREATE SCHEMA {skema}")
+        try:
+            pisah = "&" if "?" in url else "?"
+            monkeypatch.setenv("DATABASE_URL", f"{url}{pisah}options=-csearch_path%3D{skema}")
+            for nama, isi in {"SECRET_KEY": "uji", "KUNCI_SANDI": "sandi uji",
+                              "PIN_PANITIA": "123456", "PIN_PETUGAS": "654321"}.items():
+                monkeypatch.setenv(nama, isi)
+            yield create_app(hari_ini=lambda: HARI_INI)
+        finally:
+            db.execute(f"DROP SCHEMA {skema} CASCADE")
 
 
 @pytest.fixture

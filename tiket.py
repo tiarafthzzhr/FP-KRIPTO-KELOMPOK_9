@@ -112,6 +112,8 @@ def periksa_payload(p):
         raise FormatSalah("isi tiket tidak lengkap atau berlebih")
     if any(type(p[nama]) is not tipe for nama, tipe in FIELD.items()):
         raise FormatSalah("tipe data isi tiket salah")
+    if not all(p[f].isprintable() for f in ("kid", "nama", "acara")):
+        raise FormatSalah("isi tiket memuat karakter yang tidak didukung")
     if p["v"] != VERSI:
         raise FormatSalah("versi tiket tidak didukung")
     if not 1 <= len(p["nama"]) <= PANJANG_NAMA_MAKS:

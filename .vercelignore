@@ -1,0 +1,15 @@
+.git
+.venv
+.env*
+.vercel
+/data
+/laporan
+/gambar
+/hasil
+/tests
+/simulasi
+__pycache__
+.pytest_cache
+*.zip
+*.bat
+.github

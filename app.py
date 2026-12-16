@@ -6,19 +6,19 @@ import hmac
 import io
 import os
 import secrets
-import time
-from datetime import date
 from pathlib import Path
 
 import qrcode
 from flask import (
     Flask, abort, flash, jsonify, redirect, render_template, request, send_file, session, url_for,
 )
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 import serangan
 import tiket
-from sistem import Sistem
+from sistem import Sistem, tanggal_hari_ini
 
+DI_VERCEL = bool(os.environ.get("VERCEL"))
 PIN_BAWAAN = {"panitia": "123456", "petugas": "654321"}
 MAKS_SALAH_PIN = 5
 LAMA_BLOKIR = 60  # detik
@@ -31,18 +31,32 @@ def rahasia_sesi(folder):
     return berkas.read_bytes()
 
 
-def create_app(folder_data=None, hari_ini=date.today):
-    folder_data = Path(folder_data or Path(__file__).parent / "data")
-    folder_data.mkdir(parents=True, exist_ok=True)
+def create_app(folder_data=None, hari_ini=tanggal_hari_ini):
+    """Dengan DATABASE_URL aplikasi berjalan online (Postgres), tanpa itu di laptop (SQLite)."""
+    url_db = os.environ.get("DATABASE_URL")
+    if url_db or DI_VERCEL:
+        wajib = ["DATABASE_URL", "SECRET_KEY", "KUNCI_SANDI", "PIN_PANITIA", "PIN_PETUGAS"]
+        kosong = [nama for nama in wajib if not os.environ.get(nama)]
+        if kosong:  # PIN bawaan tertulis di README, jadi tidak boleh dipakai online
+            raise RuntimeError("Environment variable belum diisi: " + ", ".join(kosong))
+        rahasia = os.environ["SECRET_KEY"]
+        sistem = Sistem(url_db=url_db, sandi_kunci=os.environ["KUNCI_SANDI"])
+    else:
+        folder_data = Path(folder_data or Path(__file__).parent / "data")
+        folder_data.mkdir(parents=True, exist_ok=True)
+        rahasia = rahasia_sesi(folder_data)
+        sistem = Sistem(folder_data)
     app = Flask(__name__)
+    app.sistem = sistem
+    if DI_VERCEL:  # alamat IP asli pengunjung diteruskan oleh Vercel
+        app.wsgi_app = ProxyFix(app.wsgi_app)
     app.config.update(
-        SECRET_KEY=rahasia_sesi(folder_data),
+        SECRET_KEY=rahasia,
+        SESSION_COOKIE_SECURE=DI_VERCEL,
         SESSION_COOKIE_SAMESITE="Lax",
         MAX_CONTENT_LENGTH=64 * 1024,
     )
-    sistem = app.sistem = Sistem(folder_data)
     pin = {p: os.environ.get(f"PIN_{p.upper()}", bawaan) for p, bawaan in PIN_BAWAAN.items()}
-    salah_pin = {}  # alamat IP -> (jumlah salah, waktu salah terakhir)
 
     # ------------------------------------------------------------ keamanan web
 
@@ -93,18 +107,15 @@ def create_app(folder_data=None, hari_ini=date.today):
         kode = 200
         if request.method == "POST":
             ip = request.remote_addr
-            jumlah, terakhir = salah_pin.get(ip, (0, 0))
-            if time.monotonic() - terakhir > LAMA_BLOKIR:
-                jumlah = 0
-            if jumlah >= MAKS_SALAH_PIN:
+            if sistem.login_diblokir(ip, MAKS_SALAH_PIN, LAMA_BLOKIR):
                 flash("Terlalu banyak PIN salah. Coba lagi dalam 1 menit.", "gagal")
                 kode = 429
             elif hmac.compare_digest(request.form.get("pin", "").encode(), pin[peran].encode()):
-                salah_pin.pop(ip, None)
+                sistem.hapus_pin_salah(ip)
                 session["peran"] = sorted({*session.get("peran", []), peran})
                 return redirect(url_for(peran))
             else:
-                salah_pin[ip] = (jumlah + 1, time.monotonic())
+                sistem.catat_pin_salah(ip, LAMA_BLOKIR)
                 flash("PIN salah.", "gagal")
                 kode = 401
         return render_template("masuk.html", peran=peran), kode
@@ -212,6 +223,9 @@ def create_app(folder_data=None, hari_ini=date.today):
 
     return app
 
+
+# Vercel mencari variabel bernama `app`. Di laptop, aplikasi dibuat di bawah.
+app = create_app() if DI_VERCEL else None
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Sistem tiket digital ECDSA")

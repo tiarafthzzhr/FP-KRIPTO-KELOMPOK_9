@@ -74,7 +74,7 @@ DAFTAR = {
 def jalankan(sistem, jenis, hari_ini):
     fungsi, penjelasan = DAFTAR[jenis]
     with sistem.koneksi() as db:
-        db.execute("BEGIN IMMEDIATE")
+        db.mulai()
         try:
             kid, privat = sistem.kunci_privat_aktif(db)
             semua = fungsi(

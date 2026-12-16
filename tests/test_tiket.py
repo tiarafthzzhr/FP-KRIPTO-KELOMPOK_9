@@ -1,5 +1,6 @@
 """Semua skenario pemeriksaan tiket."""
 
+import json
 import threading
 from datetime import timedelta
 
@@ -57,7 +58,8 @@ def test_kunci_dicabut(sistem, token):
     kid_lama = tiket.urai_token(token)[0]["kid"]
     sistem.ganti_kunci()
     assert sistem.periksa(token, HARI_INI)["kode"] == "KUNCI_DICABUT"
-    assert not (sistem.folder_kunci / f"{kid_lama}.pem").exists()
+    with sistem.koneksi() as db:
+        assert sistem.baca_pem(db, kid_lama) is None  # kunci privat lama ikut dihapus
     _, baru = sistem.terbitkan("Ani", "Konser", "VIP", HARI_INI.isoformat())
     assert sistem.periksa(baru, HARI_INI)["diterima"]
 
@@ -122,8 +124,11 @@ def test_token_rusak(sistem, token):
         f"TK1.{b64('[' * 1000)}.{ttd}", f"TK1.{tiket.b64_encode(bytes([255, 254]))}.{ttd}",
     ]
     for ubah in [{"v": 2}, {"v": True}, {"kat": "VVIP"}, {"tgl": "18-12-2026"}, {"tgl": "2026-02-30"},
-                 {"nama": ""}, {"nama": 5}, {"id": "xyz"}, {"tambahan": 1}]:
+                 {"nama": ""}, {"nama": 5}, {"id": "xyz"}, {"tambahan": 1}, {"kid": "K\x00"}]:
         rusak.append(tempel({**payload, **ubah}, token))
+    # Penyerang bisa menulis escape JSON \ud800 (bukan karakter sah) langsung di isi token.
+    surogat = json.dumps({**payload, "nama": "\ud800"}, separators=(",", ":"))
+    rusak.append(f"TK1.{b64(surogat)}.{ttd}")
     for t in rusak:
         assert sistem.periksa(t, HARI_INI)["kode"] == "FORMAT", t
     assert sistem.periksa(token, HARI_INI)["diterima"]
@@ -144,4 +149,4 @@ def test_simulasi_web_tidak_mengubah_data(sistem):
         h = serangan.jalankan(sistem, jenis, HARI_INI)
         assert [x["hasil"]["kode"] for x in h["langkah"]] == kode
     with sistem.koneksi() as db:
-        assert db.execute("SELECT count(*) FROM pemakaian").fetchone()[0] == 0
+        assert db.execute("SELECT * FROM pemakaian").fetchall() == []
