@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf" content="{{ token_csrf() }}">
+  <title>{% block judul %}Tiket Digital{% endblock %}</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ url_for('static', filename='gaya.css') }}">
+</head>
+<body>
+  <header>
+    <a class="merek" href="{{ url_for('beranda') }}">Tiket Digital</a>
+    <nav>
+      {% for nama, teks in [('panitia', 'Panitia'), ('petugas', 'Petugas'), ('simulasi', 'Simulasi')] %}
+      <a href="{{ url_for(nama) }}" {% if request.endpoint == nama %}aria-current="page"{% endif %}>{{ teks }}</a>
+      {% endfor %}
+    </nav>
+    {% if session.peran %}
+    <form method="post" action="{{ url_for('keluar') }}">
+      <input type="hidden" name="csrf" value="{{ token_csrf() }}">
+      <button class="polos">Keluar</button>
+    </form>
+    {% endif %}
+  </header>
+  <main>
+    {% for jenis, pesan in get_flashed_messages(with_categories=true) %}
+    <p class="pesan {{ jenis }}" role="status">{{ pesan }}</p>
+    {% endfor %}
+    {% block isi %}{% endblock %}
+  </main>
+</body>
+</html>

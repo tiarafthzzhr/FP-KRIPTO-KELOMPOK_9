@@ -1,0 +1,10 @@
+{% extends 'dasar.html' %}
+{% block isi %}
+<h1>Tiket digital yang tidak bisa dipalsukan</h1>
+<p class="pengantar">Setiap tiket ditandatangani dengan ECDSA P-256. Petugas memeriksa tanda tangannya saat QR dipindai.</p>
+<div class="pilihan">
+  <a class="kartu" href="{{ url_for('panitia') }}"><strong>Panitia</strong><span>Buat tiket dan kelola kunci</span></a>
+  <a class="kartu" href="{{ url_for('petugas') }}"><strong>Petugas</strong><span>Periksa tiket di pintu masuk</span></a>
+  <a class="kartu" href="{{ url_for('simulasi') }}"><strong>Simulasi</strong><span>Coba serang tiketnya</span></a>
+</div>
+{% endblock %}

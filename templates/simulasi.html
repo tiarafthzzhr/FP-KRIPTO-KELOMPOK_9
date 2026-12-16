@@ -1,0 +1,14 @@
+{% extends 'dasar.html' %}
+{% block judul %}Simulasi serangan{% endblock %}
+{% block isi %}
+<h1>Simulasi serangan</h1>
+<p class="pengantar">Tiket contoh dibuat dengan kunci aktif, lalu diperiksa dengan fungsi yang sama seperti di halaman petugas. Data asli tidak berubah.</p>
+<div class="baris">
+  <button type="button" data-jenis="ubah">Ubah Reguler jadi VIP</button>
+  <button type="button" data-jenis="pemalsu">Pakai kunci pemalsu</button>
+  <button type="button" data-jenis="ulang">Pakai tiket dua kali</button>
+</div>
+<section id="keluaran" aria-live="polite"></section>
+<script src="{{ url_for('static', filename='umum.js') }}"></script>
+<script src="{{ url_for('static', filename='simulasi.js') }}"></script>
+{% endblock %}

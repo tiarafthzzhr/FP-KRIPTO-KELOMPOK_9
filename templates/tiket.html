@@ -1,0 +1,21 @@
+{% extends 'dasar.html' %}
+{% block judul %}Tiket {{ t.nama }}{% endblock %}
+{% block isi %}
+<p><a href="{{ url_for('panitia') }}">Kembali ke daftar tiket</a></p>
+<article class="kartu tiket">
+  <img src="{{ url_for('gambar_qr', id_tiket=t.id) }}" alt="QR tiket {{ t.nama }}">
+  <div>
+    <span class="status {{ 'vip' if t.kategori == 'VIP' }}">{{ t.kategori }}</span>
+    <h1>{{ t.acara }}</h1>
+    <dl>
+      <dt>Nama</dt><dd>{{ t.nama }}</dd>
+      <dt>Tanggal</dt><dd>{{ t.tanggal }}</dd>
+      <dt>ID tiket</dt><dd><code>{{ t.id }}</code></dd>
+      <dt>ID kunci</dt><dd><code>{{ t.kid }}</code></dd>
+    </dl>
+    <a class="tombol" href="{{ url_for('gambar_qr', id_tiket=t.id, unduh=1) }}">Unduh QR</a>
+  </div>
+</article>
+<label for="token">Token di dalam QR</label>
+<textarea id="token" rows="5" readonly>{{ t.token }}</textarea>
+{% endblock %}

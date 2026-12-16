@@ -1,0 +1,6 @@
+{% extends 'dasar.html' %}
+{% block isi %}
+<h1>Ada masalah</h1>
+<p>{{ pesan }}</p>
+<p><a href="{{ url_for('beranda') }}">Kembali ke beranda</a></p>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'dasar.html' %}
+{% block judul %}Masuk {{ peran }}{% endblock %}
+{% block isi %}
+<form class="kartu sempit" method="post">
+  <h1>Masuk sebagai {{ peran }}</h1>
+  <input type="hidden" name="csrf" value="{{ token_csrf() }}">
+  <label for="pin">PIN</label>
+  <input id="pin" name="pin" type="password" inputmode="numeric" autocomplete="current-password" required autofocus>
+  <button>Masuk</button>
+</form>
+{% endblock %}

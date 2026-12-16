@@ -1,0 +1,17 @@
+{
+  "d_asli": "a4e52907f91252cdc42b932b082d62eca13ac3ff3ba89fddfbe1e51a2e32f2bb",
+  "d_pulih": "a4e52907f91252cdc42b932b082d62eca13ac3ff3ba89fddfbe1e51a2e32f2bb",
+  "r_sama": "38792cb794ade21be57e7b00821d07f487e64379e8ef140894dc7c5203980550",
+  "kunci_cocok": true,
+  "nonce_cocok": true,
+  "tiket_palsu": {
+    "v": 1,
+    "kid": "KF28A06C0",
+    "id": "afaabc92b7696231f293bec66f49aa61",
+    "nama": "Penyusup",
+    "acara": "Konser",
+    "kat": "VIP",
+    "tgl": "2026-12-16"
+  },
+  "palsu_lolos": true
+}

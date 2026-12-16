@@ -1,0 +1,65 @@
+{% extends 'dasar.html' %}
+{% block judul %}Panitia{% endblock %}
+{% block isi %}
+<h1>Panitia</h1>
+<div class="dua-kolom">
+  <form class="kartu" method="post" action="{{ url_for('buat_tiket') }}">
+    <h2>Buat tiket</h2>
+    <input type="hidden" name="csrf" value="{{ token_csrf() }}">
+    <label for="nama">Nama pemegang tiket</label>
+    <input id="nama" name="nama" maxlength="60" required value="{{ isian.nama }}">
+    <label for="acara">Acara</label>
+    <input id="acara" name="acara" maxlength="80" required value="{{ isian.acara }}">
+    <label for="kategori">Kategori</label>
+    <select id="kategori" name="kategori">
+      {% for k in kategori %}<option {% if k == isian.kategori %}selected{% endif %}>{{ k }}</option>{% endfor %}
+    </select>
+    <label for="tanggal">Tanggal acara</label>
+    <input id="tanggal" name="tanggal" type="date" required value="{{ isian.tanggal or hari_ini }}">
+    <button>Buat tiket</button>
+  </form>
+
+  <section class="kartu">
+    <h2>Kunci penanda tangan</h2>
+    <ul class="kunci">
+      {% for k in daftar_kunci %}
+      <li><code>{{ k.kid }}</code>
+        {% if k.dicabut_pada %}<span class="status gagal">Dicabut</span><small>{{ k.dicabut_pada }}</small>
+        {% else %}<span class="status sukses">Aktif</span><small>sejak {{ k.dibuat_pada }}</small>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    <details>
+      <summary>Ganti kunci</summary>
+      <p>Lakukan jika kunci privat bocor. Semua tiket dari kunci lama akan <strong>ditolak</strong> dan harus dibuat ulang.</p>
+      <form method="post" action="{{ url_for('ganti_kunci') }}">
+        <input type="hidden" name="csrf" value="{{ token_csrf() }}">
+        <button class="bahaya">Cabut kunci lama dan buat baru</button>
+      </form>
+    </details>
+  </section>
+</div>
+
+<h2>Daftar tiket</h2>
+{% if daftar_tiket %}
+<div class="tabel">
+<table>
+  <thead><tr><th>Nama</th><th>Acara</th><th>Kategori</th><th>Tanggal</th><th>Status</th><th><span class="sembunyi">Aksi</span></th></tr></thead>
+  <tbody>
+  {% for t in daftar_tiket %}
+  <tr>
+    <td>{{ t.nama }}</td><td>{{ t.acara }}</td><td>{{ t.kategori }}</td><td class="rapat">{{ t.tanggal }}</td>
+    <td>{% if t.dipakai_pada %}<span class="status">Sudah dipakai</span>
+        {% elif t.dicabut_pada %}<span class="status gagal">Kunci dicabut</span>
+        {% elif t.tanggal < hari_ini %}<span class="status gagal">Kedaluwarsa</span>
+        {% else %}<span class="status sukses">Belum dipakai</span>{% endif %}</td>
+    <td><a href="{{ url_for('detail_tiket', id_tiket=t.id) }}">Lihat QR</a></td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p>Belum ada tiket. Isi formulir di atas untuk membuat yang pertama.</p>
+{% endif %}
+{% endblock %}

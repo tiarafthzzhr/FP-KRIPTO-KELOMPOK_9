@@ -1,0 +1,25 @@
+{% extends 'dasar.html' %}
+{% block judul %}Petugas{% endblock %}
+{% block isi %}
+<h1>Periksa tiket</h1>
+<section id="hasil" class="hasil" aria-live="assertive" hidden></section>
+<section id="masukan">
+  <div class="kartu">
+    <video id="video" playsinline muted hidden></video>
+    <p id="info-kamera" class="catatan" hidden></p>
+    <div class="baris">
+      <button id="kamera" type="button">Scan dengan kamera</button>
+      <label class="tombol kedua" for="gambar">Unggah gambar QR</label>
+      <input id="gambar" class="sembunyi" type="file" accept="image/*">
+    </div>
+  </div>
+  <form id="form-token" class="kartu">
+    <label for="token">Atau tempel token</label>
+    <textarea id="token" rows="4" placeholder="TK1..." required spellcheck="false"></textarea>
+    <button class="kedua">Periksa token</button>
+  </form>
+</section>
+<script src="{{ url_for('static', filename='jsQR.js') }}"></script>
+<script src="{{ url_for('static', filename='umum.js') }}"></script>
+<script src="{{ url_for('static', filename='petugas.js') }}"></script>
+{% endblock %}
