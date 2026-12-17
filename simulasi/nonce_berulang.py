@@ -47,8 +47,8 @@ def jalankan():
     kid = tiket.id_kunci(publik)
 
     k = ecc.skalar_acak(ecc.P256)
-    token1 = token_dengan_nonce(tiket.buat_payload(kid, "Andi", "Konser", "Reguler", tanggal), d, k)
-    token2 = token_dengan_nonce(tiket.buat_payload(kid, "Budi", "Konser", "Reguler", tanggal), d, k)
+    token1 = token_dengan_nonce(tiket.buat_payload(kid, "Peserta A", "Konser", "Reguler", tanggal), d, k)
+    token2 = token_dengan_nonce(tiket.buat_payload(kid, "Peserta B", "Konser", "Reguler", tanggal), d, k)
 
     d_pulih, k_pulih = pulihkan_kunci(token1, token2)
     privat_curian = ec.derive_private_key(d_pulih, ec.SECP256R1())

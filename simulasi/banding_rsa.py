@@ -15,7 +15,7 @@ import tiket
 from simulasi import simpan
 
 PESAN = tiket.bagian_bertanda_tangan(
-    tiket.buat_payload("K00000000", "Budi Santoso", "Konser Kampus", "Reguler", "2026-12-18")
+    tiket.buat_payload("K00000000", "Nama Peserta", "Konser Kampus", "Reguler", "2026-12-18")
 ).encode()
 
 

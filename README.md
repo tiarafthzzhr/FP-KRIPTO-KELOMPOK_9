@@ -18,7 +18,7 @@ Panitia menandatangani tiket dengan ECDSA P-256, yaitu tanda tangan digital berb
 
 ### Masalahnya
 
-QR hanyalah cara menulis data. Jika isinya cuma "Budi, Reguler", siapa pun bisa membuat QR baru bertuliskan "Budi, VIP". Karena itu setiap tiket diberi tanda tangan digital.
+QR hanyalah cara menulis data. Jika isinya cuma "Peserta A, Reguler", siapa pun bisa membuat QR baru bertuliskan "Peserta A, VIP". Karena itu setiap tiket diberi tanda tangan digital.
 
 ![Perbandingan QR biasa dan QR dengan tanda tangan ECDSA](gambar/konsep-1-qr-biasa.png)
 
@@ -90,7 +90,7 @@ Tanda tangan diperiksa sebelum tanggal dan pemakaian, karena isi tiket baru bole
 
 ## Cara kerja dengan foto
 
-Foto diambil dari aplikasi yang berjalan di laptop pada 16 Desember 2026. Nama di tiket hanya contoh.
+Foto diambil dari aplikasi yang berjalan di laptop pada 17 Desember 2026. Nama peserta memakai label netral seperti "Peserta A".
 
 ### Bagian A: panitia membuat tiket
 
@@ -133,7 +133,7 @@ Peserta cukup menyimpan gambar ini di HP atau mencetaknya.
 
 #### 6. Cek daftar tiket
 
-Semua tiket tercatat di halaman panitia. Tiket Andi yang baru dibuat berstatus **Belum dipakai**.
+Semua tiket tercatat di halaman panitia. Tiket Peserta B yang baru dibuat berstatus **Belum dipakai**.
 
 ![Daftar tiket sebelum acara](gambar/06-daftar-sebelum.png)
 
@@ -151,17 +151,17 @@ Di HP, tekan **Scan dengan kamera** dan arahkan ke QR. Hasilnya muncul otomatis.
 
 | Saat memindai | Hasilnya |
 |---|---|
-| <img src="gambar/08-kamera-hp.png" width="300" alt="Kamera memindai QR di layar HP"> | <img src="gambar/09-diterima-hp.png" width="300" alt="Tiket Budi diterima di layar HP"> |
+| <img src="gambar/08-kamera-hp.png" width="300" alt="Kamera memindai QR di layar HP"> | <img src="gambar/09-diterima-hp.png" width="300" alt="Tiket Peserta A diterima di layar HP"> |
 
 #### 9. Tiket diterima
 
 Semua pemeriksaan lolos dan tiket langsung ditandai sudah dipakai. Petugas lalu mencocokkan nama di layar dengan kartu identitas.
 
-![Tiket Andi diterima](gambar/15-diterima.png)
+![Tiket Peserta B diterima](gambar/15-diterima.png)
 
 #### 10. Status tiket berubah
 
-Di halaman panitia, tiket Andi dan Budi sekarang berstatus **Sudah dipakai**.
+Di halaman panitia, tiket Peserta B dan Peserta A sekarang berstatus **Sudah dipakai**.
 
 ![Daftar tiket setelah diperiksa](gambar/17-daftar-sesudah.png)
 
@@ -183,7 +183,7 @@ Tiket ditandatangani dengan kunci yang tidak ada di daftar tepercaya, misalnya k
 
 #### Pemeriksaan 3: tanda tangan
 
-Tiket Budi diubah dari Reguler menjadi VIP dengan tanda tangan lama. Data tiket tidak ditampilkan di layar karena isinya tidak bisa dipercaya.
+Tiket Peserta A diubah dari Reguler menjadi VIP dengan tanda tangan lama. Data tiket tidak ditampilkan di layar karena isinya tidak bisa dipercaya.
 
 ![Ditolak karena tanda tangan tidak sah](gambar/12-cek-tanda-tangan.png)
 
@@ -199,7 +199,7 @@ Tiketnya asli, tetapi acaranya kemarin.
 
 #### Pemeriksaan 5: sudah dipakai
 
-QR Andi dipindai sekali lagi. Tanda tangannya tetap sah, tetapi database sudah mencatat pemakaiannya.
+QR Peserta B dipindai sekali lagi. Tanda tangannya tetap sah, tetapi database sudah mencatat pemakaiannya.
 
 ![Ditolak karena sudah dipakai](gambar/16-cek-sudah-dipakai.png)
 
@@ -221,7 +221,7 @@ Kunci lama berstatus **Dicabut**. Tiket berikutnya ditandatangani dengan kunci b
 
 #### 3. Tiket dari kunci lama ditolak
 
-Tiket Siti asli, tetapi dibuat dengan kunci lama. Tiket seperti ini perlu dibuat ulang.
+Tiket Peserta E asli, tetapi dibuat dengan kunci lama. Tiket seperti ini perlu dibuat ulang.
 
 ![Ditolak karena kunci sudah dicabut](gambar/20-tiket-kunci-lama.png)
 

@@ -46,7 +46,7 @@ def sistem(app):
 
 @pytest.fixture
 def token(sistem):
-    return sistem.terbitkan("Budi Santoso", "Konser Kampus", "Reguler", HARI_INI.isoformat())[1]
+    return sistem.terbitkan("Nama Peserta", "Konser Kampus", "Reguler", HARI_INI.isoformat())[1]
 
 
 class Peramban:

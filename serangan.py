@@ -6,7 +6,7 @@ transaksi yang selalu dibatalkan. Jadi data asli tidak berubah.
 
 import tiket
 
-CONTOH = {"nama": "Budi Santoso", "acara": "Konser Kampus", "kategori": "Reguler"}
+CONTOH = {"nama": "Nama Peserta", "acara": "Konser Kampus", "kategori": "Reguler"}
 
 
 def langkah(judul, token, hasil):

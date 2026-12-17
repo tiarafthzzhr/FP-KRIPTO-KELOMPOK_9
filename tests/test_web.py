@@ -6,7 +6,7 @@ import pytest
 from conftest import HARI_INI, Peramban, create_app
 
 
-def buat(p, nama="Budi", tanggal=HARI_INI.isoformat()):
+def buat(p, nama="Peserta", tanggal=HARI_INI.isoformat()):
     r = p.post("/panitia/tiket", nama=nama, acara="Konser", kategori="Reguler", tanggal=tanggal)
     assert r.status_code == 302
     return r.location

@@ -20,7 +20,7 @@ def tempel(payload, token):
 def test_tiket_asli_diterima(sistem, token):
     h = sistem.periksa(token, HARI_INI)
     assert h["diterima"] and h["kode"] == "OK"
-    assert h["tiket"]["nama"] == "Budi Santoso"
+    assert h["tiket"]["nama"] == "Nama Peserta"
 
 
 @pytest.mark.parametrize("field, nilai", [
