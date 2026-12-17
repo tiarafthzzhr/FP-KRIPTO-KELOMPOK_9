@@ -8,9 +8,9 @@ Panitia menandatangani tiket dengan ECDSA P-256, yaitu tanda tangan digital berb
 
 | Anggota | NIM | Bagian |
 |---|---|---|
-| [Nama 1] | [NIM] | Masalah dan dasar ECC |
-| [Nama 2] | [NIM] | ECDSA dan aplikasi |
-| [Nama 3] | [NIM] | Keamanan dan pengujian |
+| Tiara Fatimah Azzahra | 50272421090 | Masalah dan dasar ECC |
+| Naila Cahyarani Idelia | 50272421063 | ECDSA dan aplikasi |
+| Diva Aulia Rosa | 50272421003 | Keamanan dan pengujian |
 
 **Daftar isi:** [Konsep](#konsep) · [Alur kerja](#alur-kerja) · [Cara kerja dengan foto](#cara-kerja-dengan-foto) · [Simulasi serangan](#simulasi-serangan) · [Cara kerja ECDSA](#cara-kerja-ecdsa) · [Menjalankan](#menjalankan-di-windows) · [Versi online](#versi-online) · [Pembagian penjelasan](#pembagian-penjelasan)
 
@@ -356,7 +356,7 @@ Di laptop, data tersimpan di folder `data`. Hapus folder itu untuk memulai dari 
 
 Setiap orang menjelaskan satu bagian ECC, menunjukkan kodenya, dan melakukan satu demo.
 
-### Orang 1: masalah dan dasar ECC
+### Tiara: masalah dan dasar ECC
 
 | | |
 |---|---|
@@ -367,7 +367,7 @@ Setiap orang menjelaskan satu bagian ECC, menunjukkan kodenya, dan melakukan sat
 
 Poin utama: menghitung Q = dG cepat, tetapi mencari d dari Q sangat sulit. Nilai d dipilih dari [1, n-1], dengan n orde titik basis, bukan [1, p-1].
 
-### Orang 2: ECDSA dan aplikasi
+### Naila: ECDSA dan aplikasi
 
 | | |
 |---|---|
@@ -378,7 +378,7 @@ Poin utama: menghitung Q = dG cepat, tetapi mencari d dari Q sangat sulit. Nilai
 
 Poin utama: u1·G + u2·Q menghasilkan kembali titik R = kG, sehingga koordinat x-nya cocok dengan r. Petugas tidak perlu tahu kunci privat.
 
-### Orang 3: keamanan dan pengujian
+### Diva: keamanan dan pengujian
 
 | | |
 |---|---|
